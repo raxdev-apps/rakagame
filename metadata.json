@@ -1,0 +1,6 @@
+{
+  "name": "RAKAGAME",
+  "description": "Warm, ultra-modern 3D grand club arcade featuring Magic Chess 3D, Darts Wheel 3D, Pool & Foot Pool 3D, and Golf & Foot Golf 3D.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
