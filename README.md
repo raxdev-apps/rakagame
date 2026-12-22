@@ -1,20 +1,9 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# RAKAGAME · by RAXDEV
 
-# Run and deploy your AI Studio app
+Štiri 3D igre: pikado, šah, biljard in golf.
 
-This contains everything you need to run your app locally.
+Four 3D games: darts, chess, pool and golf.
 
-View your app in AI Studio: https://ai.studio/apps/be5de72f-d16e-4829-9738-5a5617181c86
+https://raxdev-apps.github.io/rakagame/
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+© 2026 RAXDEV. Vse pravice pridržane. / All rights reserved.
