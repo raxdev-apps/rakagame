@@ -1,5 +1,6 @@
 import { COPY, Lang } from './i18n';
 import { Progress } from './progression';
+import { RX_KEY, rxShopLib } from './rxShop';
 
 export interface RxCloudUser {
   id: string;
@@ -30,6 +31,8 @@ interface RxCloudAPI {
     every?: number;
     describe?: (snap: Record<string, string>) => string;
     onRestore?: (snap: Record<string, string>) => void;
+    unpack?: (cloud: Record<string, string>, local: Record<string, string>) => Record<string, string>;
+    isEmpty?: (snap: Record<string, string>) => boolean;
   }) => Promise<RxCloudUser | null>;
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -51,7 +54,7 @@ export interface RxState {
   status: RxCloudStatus;
 }
 
-const SYNC_KEYS = ['rakagame-club-profile-v2', 'rakagame-lang', 'rakagame-sound-v2', 'raka-chess-v2'];
+const SYNC_KEYS = ['rakagame-club-profile-v2', 'rakagame-lang', 'rakagame-sound-v2', 'raka-chess-v2', RX_KEY];
 
 let initialized = false;
 let currentState: RxState = {
@@ -106,8 +109,15 @@ function bootRxCloud(rx: RxCloudAPI): void {
     every: 30,
     lang: () => getLang(),
     describe: describeSnapshot,
+    // kupljeno z diamanti in dnevi igranja se med napravami združijo
+    unpack: (cloud, local) => rxShopLib()?.cloudJoin(RX_KEY, cloud, local) ?? cloud,
+    isEmpty: (snap) => {
+      rxShopLib()?.cloudSeen(RX_KEY, snap);
+      return !Object.keys(snap).some((k) => k !== RX_KEY);
+    },
     onRestore: () => {
       Progress.reloadFromStorage();
+      rxShopLib()?.reread?.(RX_KEY);
     },
   }).catch(() => {
     // Offline or blocked — localStorage still works seamlessly

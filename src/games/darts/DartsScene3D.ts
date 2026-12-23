@@ -1,3 +1,4 @@
+import { rxOn } from '../../engine/rxShop';
 import * as THREE from 'three';
 import {
   createStudioRenderer,
@@ -352,11 +353,12 @@ export class DartsScene3D {
 
     const steelMat = new THREE.MeshStandardMaterial({ color: 0xe6e8ed, roughness: 0.22, metalness: 0.95 });
     const brassMat = new THREE.MeshStandardMaterial({ color: 0xe4b857, roughness: 0.26, metalness: 0.88 });
-    const gripMat = new THREE.MeshStandardMaterial({ color: 0x261d17, roughness: 0.55, metalness: 0.35 });
+    const gold = playerIdx === 0 && rxOn('zlate_puscice'); // samo videz
+    const gripMat = new THREE.MeshStandardMaterial({ color: gold ? 0xffd76a : 0x261d17, roughness: 0.55, metalness: 0.35 });
     const flightMat = new THREE.MeshStandardMaterial({
-      color: flightHex,
-      roughness: 0.32,
-      metalness: 0.2,
+      color: gold ? 0xf0c24b : flightHex,
+      roughness: gold ? 0.2 : 0.32,
+      metalness: gold ? 0.75 : 0.2,
       side: THREE.DoubleSide,
     });
 

@@ -12,6 +12,8 @@ export interface ClubProfile {
   poolWins: number;
   golfRounds: number;
   golfBestRel: number | null;
+  /** niz, ki ga je prekinil zadnji poraz (za nakup »Reši niz zmag«) */
+  lostStreak?: number;
 }
 
 export interface RewardEvent {
@@ -136,7 +138,10 @@ class ClubProgress {
       if (this.profile.streak > this.profile.bestStreak) {
         this.profile.bestStreak = this.profile.streak;
       }
+      this.profile.lostStreak = 0;
     } else {
+      if (this.profile.streak >= 2) this.profile.lostStreak = this.profile.streak;
+      else this.profile.lostStreak = 0;
       this.profile.streak = 0;
     }
 
@@ -169,6 +174,21 @@ class ClubProgress {
         : 'Match Victory'
       : 'Match Completed';
     this.award(totalXp, sl, en);
+    this.onResult?.(won, this.getRankIndex() >= 5);
+  }
+
+  /** Trgovina se priklopi od zunaj, da napredek ne pozna denarnice. */
+  public onResult?: (won: boolean, topRank: boolean) => void;
+
+  public lostStreak(): number {
+    return this.profile.streak === 0 ? this.profile.lostStreak || 0 : 0;
+  }
+
+  public restoreStreak(): void {
+    if (!this.lostStreak()) return;
+    this.profile.streak = this.profile.lostStreak || 0;
+    this.profile.lostStreak = 0;
+    this.save();
   }
 }
 

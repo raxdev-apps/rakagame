@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Award, ChevronRight, Cloud, Flame, Globe, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { COPY, Lang } from './engine/i18n';
 import { ClubProfile, Progress, RewardEvent } from './engine/progression';
+import { initRxShop, openRxShop, rxMatch, rxReady } from './engine/rxShop';
 import { initRxCloudBridge, RxState, subscribeRxCloud } from './engine/rxCloud';
 import { Snd } from './engine/sound';
 import { RakaLogo } from './components/RakaLogo';
@@ -56,7 +57,18 @@ export default function App() {
   const t = COPY[lang];
 
   // Boot RAXDEV Cloud (same Google account + cloud sync + My Apps hub as raxdev-apps.github.io)
+  const [shopOn, setShopOn] = useState(false);
+  const [note, setNote] = useState('');
   useEffect(() => {
+    initRxShop(
+      () => (document.documentElement.lang === 'en' ? 'en' : 'sl'),
+      (m) => {
+        setNote(m);
+        window.setTimeout(() => setNote(''), 3400);
+      }
+    );
+    Progress.onResult = rxMatch;
+    setShopOn(rxReady());
     initRxCloudBridge();
     return subscribeRxCloud(setRxState);
   }, []);
@@ -243,6 +255,20 @@ export default function App() {
         <div className="pointer-events-auto flex items-center gap-2">
           {/* Official RAXDEV Cloud Google Sign-In / My Apps Slot (identical to raxdev-apps.github.io) */}
           <div data-rx-slot="" className="flex items-center min-h-[38px]" />
+
+          {shopOn && (
+            <button
+              onClick={() => {
+                Snd.click();
+                openRxShop();
+              }}
+              className="rounded-lg border border-[#e8b95b]/30 bg-[#1d1510]/90 px-2.5 py-1.5 text-sm hover:border-[#e8b95b] transition cursor-pointer"
+              aria-label={lang === 'sl' ? 'Trgovina in menjalnica' : 'Shop and exchange'}
+              title="mRX · RX · 💎"
+            >
+              💎
+            </button>
+          )}
 
           <button
             onClick={toggleLang}
@@ -451,6 +477,12 @@ export default function App() {
               ))}
             </div>
           </div>
+        </div>
+      )}
+
+      {note && (
+        <div role="status" className="pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 rounded-2xl border border-[#e8b95b]/60 bg-[#21170f] px-4 py-3 text-sm font-bold">
+          {note}
         </div>
       )}
 

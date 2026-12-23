@@ -1,3 +1,4 @@
+import { rxOn } from '../../engine/rxShop';
 import * as THREE from 'three';
 import {
   createContactShadowTexture,
@@ -233,7 +234,7 @@ export class GolfScene3D {
       oldMat.color.setHex(0xffffff);
     } else {
       oldMat.map = null;
-      oldMat.color.setHex(0xfbf9f2);
+      oldMat.color.setHex(rxOn('zlata_zogica') ? 0xf5c33b : 0xfbf9f2);
     }
     oldMat.needsUpdate = true;
 

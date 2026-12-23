@@ -231,18 +231,18 @@ export function createMarbleTexture(
 
 export function createFeltTexture(
   renderer: THREE.WebGLRenderer,
-  variant: 'emerald' | 'turf'
+  variant: 'emerald' | 'royal' | 'turf'
 ): THREE.CanvasTexture {
   const c = document.createElement('canvas');
   c.width = 512;
   c.height = 512;
   const ctx = c.getContext('2d')!;
-  const rand = seeded(variant === 'emerald' ? 505 : 808);
+  const rand = seeded(variant === 'turf' ? 808 : 505);
 
-  if (variant === 'emerald') {
+  if (variant !== 'turf') {
     const g = ctx.createRadialGradient(256, 256, 30, 256, 256, 360);
-    g.addColorStop(0, '#168761');
-    g.addColorStop(1, '#0c5c40');
+    g.addColorStop(0, variant === 'royal' ? '#2b6fc4' : '#168761');
+    g.addColorStop(1, variant === 'royal' ? '#123f7d' : '#0c5c40');
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 512, 512);
   } else {

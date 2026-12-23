@@ -1,3 +1,4 @@
+import { rxOn } from '../../engine/rxShop';
 import * as THREE from 'three';
 import {
   createContactShadowTexture,
@@ -194,13 +195,14 @@ export class PoolScene3D {
     this.tableGroup.add(floor);
 
     // Table pedestal / mahogany apron & legs
+    const blue = !foot && rxOn('modra_miza'); // samo videz
     const walnutTex = createWalnutTexture(renderer, 0);
     const railMat = foot
       ? new THREE.MeshStandardMaterial({ color: 0x1b3c70, roughness: 0.38, metalness: 0.16 })
       : new THREE.MeshStandardMaterial({ map: walnutTex, roughness: 0.3, metalness: 0.08 });
     const brassMat = new THREE.MeshStandardMaterial({ color: 0xe6bb60, roughness: 0.25, metalness: 0.88 });
     const cushionMat = new THREE.MeshStandardMaterial({
-      color: foot ? 0xedf2ef : 0x0d5c3f,
+      color: foot ? 0xedf2ef : blue ? 0x123f7d : 0x0d5c3f,
       roughness: 0.72,
       metalness: 0.02,
     });
@@ -226,7 +228,7 @@ export class PoolScene3D {
     }
 
     // Playing Surface Cloth / Turf
-    const feltTex = createFeltTexture(renderer, foot ? 'turf' : 'emerald');
+    const feltTex = createFeltTexture(renderer, foot ? 'turf' : blue ? 'royal' : 'emerald');
     feltTex.repeat.set(foot ? 2 : 1, 1);
     const surface = new THREE.Mesh(
       new THREE.PlaneGeometry(HALF_L * 2, HALF_W * 2),
