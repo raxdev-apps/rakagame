@@ -41,8 +41,8 @@ export function initRxShop(lang: () => Lang, say: (m: string) => void): void {
   const w = window as unknown as RxWindow;
   if (shop || !w.RXShop) return;
   w.RX_ECONOMY_APP = {
-    sl: ['mRX zaslužiš z vsako odigrano partijo, za zmago več.', 'Oprema je samo za videz. Prednosti v igri ne moreš kupiti.', 'Zlate puščice in žogica so brezplačne po 7 dneh igranja, modra miza po 14.', 'Za najvišjo stopnjo v klubu dobiš 1 💎.'],
-    en: ['You earn mRX with every match you play, and more when you win.', 'Gear only changes the look. You can’t buy an advantage.', 'Golden darts and ball are free after 7 days of play, the blue table after 14.', 'The top club rank gives you 1 💎.'],
+    sl: ['mRX zaslužiš z vsako odigrano partijo, za zmago več.', 'Oprema je samo za videz. Prednosti v igri ne moreš kupiti.', 'Zlate puščice in žogica so brezplačne po 7 dneh igranja, modra miza po 14.', 'Za najvišjo stopnjo v klubu dobiš 10 💎.'],
+    en: ['You earn mRX with every match you play, and more when you win.', 'Gear only changes the look. You can’t buy an advantage.', 'Golden darts and ball are free after 7 days of play, the blue table after 14.', 'The top club rank gives you 10 💎.'],
   };
   try {
     shop = w.RXShop.init({
