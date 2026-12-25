@@ -1,3 +1,4 @@
+import { Zn } from './components/Zn';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Award, ChevronRight, Cloud, Flame, Globe, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { COPY, Lang } from './engine/i18n';
@@ -266,7 +267,7 @@ export default function App() {
               aria-label={lang === 'sl' ? 'Trgovina in menjalnica' : 'Shop and exchange'}
               title="mRX · RX · 💎"
             >
-              💎
+              <Zn t="💎" />
             </button>
           )}
 
